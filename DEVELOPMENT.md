@@ -176,10 +176,11 @@ When the game or Dalamud updates:
 
 ## 10. Updates in the official repo
 
-The plugin was submitted to the official Dalamud repo on 2026-11-12 as [goatcorp/DalamudPluginsD17#9582](https://github.com/goatcorp/DalamudPluginsD17/pull/9582) (#115), and is waiting for review. Its files are [`testing/live/RemoveDuplicatePF/`](https://github.com/pearstopher/DalamudPluginsD17/tree/remove-pf-duplicates/testing/live/RemoveDuplicatePF) (`manifest.toml` and `images/icon.png`) on the `remove-pf-duplicates` branch of the owner's fork. Once it's accepted, updates work like this:
+The plugin was submitted to the official Dalamud repo on 2026-11-12 as [goatcorp/DalamudPluginsD17#9582](https://github.com/goatcorp/DalamudPluginsD17/pull/9582) (#115) and accepted into testing on 2026-12-18. The move to stable is [goatcorp/DalamudPluginsD17#9725](https://github.com/goatcorp/DalamudPluginsD17/pull/9725) (#136, with the research in [moving-to-stable.md](docs/moving-to-stable.md)). The plugin's folder in the official repo holds `manifest.toml` and `images/icon.png`. Updates work like this:
 
 - **The plugin starts in testing.** New plugins must go into `testing/live/` in [goatcorp/DalamudPluginsD17](https://github.com/goatcorp/DalamudPluginsD17). When it's working there, a PR moves the folder to `stable/`. Moving needs no version bump or new commit.
-- **Each update is a PR to DalamudPluginsD17**, from a new branch, changing `commit` (and `changelog`) in the plugin's `manifest.toml`. One plugin per PR.
+- **Each update is a PR to DalamudPluginsD17**, from a new branch, changing `commit` (and `changelog`) in the plugin's `manifest.toml`. One plugin per PR. Prepare it in a local clone of the official repo (branch from `origin/main`, with the owner's fork as a second remote), and have the owner push and open the PR.
+- **Keep the `[plugin.ai_disclosure]` block** in the manifest, and update it if how AI is used changes. The README asks for the level there; the wording is the owner's.
 - **Updates can go straight to stable** after that. There's no requirement to ship testing builds; testing the update yourself (section 7, the manual tests) is enough.
 - **Bump `<Version>` in the csproj first** (section 8). The build bot builds the commit exactly as it is, so the version must already be right in that commit.
 - **Players get it after the Dalamud team reviews and merges the PR**, so official updates aren't instant. The GitHub release from section 8 only updates the custom repo (`repo.json`).

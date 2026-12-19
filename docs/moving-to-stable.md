@@ -2,7 +2,7 @@
 
 A guide for promoting the plugin from `testing/live/` to `stable/` in [goatcorp/DalamudPluginsD17](https://github.com/goatcorp/DalamudPluginsD17) (#136). The plugin was accepted into testing on 2026-12-18 ([#9582](https://github.com/goatcorp/DalamudPluginsD17/pull/9582)).
 
-**Nothing here has been done yet.** Every step that touches goatcorp's repo waits for the owner's go-ahead.
+**Status:** the owner opened the move PR as [#9725](https://github.com/goatcorp/DalamudPluginsD17/pull/9725), from branch `remove-pf-duplicates-stable` on their fork. The steps below describe how it was prepared and are kept as a reference for later moves. The one-off draft files (the manifest draft and the PR description fact sheet) were removed once the PR was open (#142); they're in the git history.
 
 ## What a move is
 
@@ -53,18 +53,15 @@ context = "<one or two sentences in your own words>"
 5. **Edit `stable/RemoveDuplicatePF/manifest.toml`.**
    - Keep `commit = "39f16f3d2fd15aa1e57a80d36f07758606aa33ed"` for a pure move, or point it to a newer release commit if you ship a fix at the same time (see "If you want a new version" below).
    - Update `changelog` so a stable-channel user sees a sensible first message. The current text, "First official release...", already reads fine. ToucanTally replaced it with a short description of the plugin because stable users never saw the testing changelogs.
-   - Add the `[plugin.ai_disclosure]` block (see above). A ready-made manifest, with the `context` taken word for word from your #9582 description, is in [stable-manifest-draft.toml](stable-manifest-draft.toml).
+   - Add the `[plugin.ai_disclosure]` block (see above). The `context` used is word for word from the owner's #9582 description.
 6. **Open the PR** to `goatcorp/DalamudPluginsD17`. Suggested title: `[Testing → Stable] Remove PF Duplicates 1.2.3`. In the description, written by you, say:
    - it's the same commit that's been in testing since 2026-12-18 (or what changed);
-   - what you tested and for how long, and any feedback received (a fact sheet is in [stable-pr-testing-draft.md](stable-pr-testing-draft.md));
+   - what you tested and for how long, and any feedback received;
    - the AI disclosure (Copilot, icon made by hand).
 7. **Let the bot build.** It posts a build result with the stable channel label. If the build fails for a reason that isn't a real problem, comment `bleatbot, rebuild`.
 8. **Wait for review.** One approval from the team is enough. Reply to any questions in your own words.
 9. **After the merge**, wait for the repo to refresh, then check in game that the plugin shows up in `/xlplugins` with testing builds switched **off**. Also check that your own install, if it's on the testing build, keeps working and updates cleanly. I couldn't confirm how Dalamud treats someone already on the testing build when the same version appears in stable.
-10. **Clean up in this repo** (I can do this once the move is merged):
-    - update DEVELOPMENT.md section 10 and `docs/dalamud-repo-standards.md`, which still say the submission is "waiting for review";
-    - add the install instructions back to the README: `/xlplugins`, search for **Remove PF Duplicates**;
-    - close #115 and #136.
+10. **Clean up in this repo.** DEVELOPMENT.md section 10 and `docs/dalamud-repo-standards.md` are updated (#142). Once the move is merged: add the install instructions back to the README (`/xlplugins`, search for **Remove PF Duplicates**), and close #136.
 
 ## If you want a new version
 
