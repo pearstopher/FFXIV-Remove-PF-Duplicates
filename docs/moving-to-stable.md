@@ -53,7 +53,7 @@ context = "<one or two sentences in your own words>"
 5. **Edit `stable/RemoveDuplicatePF/manifest.toml`.**
    - Keep `commit = "39f16f3d2fd15aa1e57a80d36f07758606aa33ed"` for a pure move, or point it to a newer release commit if you ship a fix at the same time (see "If you want a new version" below).
    - Update `changelog` so a stable-channel user sees a sensible first message. The current text, "First official release...", already reads fine. ToucanTally replaced it with a short description of the plugin because stable users never saw the testing changelogs.
-   - Add the `[plugin.ai_disclosure]` block (see above).
+   - Add the `[plugin.ai_disclosure]` block (see above). A ready-made manifest, with the `context` taken word for word from your #9582 description, is in [stable-manifest-draft.toml](stable-manifest-draft.toml).
 6. **Open the PR** to `goatcorp/DalamudPluginsD17`. Suggested title: `[Testing → Stable] Remove PF Duplicates 1.2.3`. In the description, written by you, say:
    - it's the same commit that's been in testing since 2026-12-18 (or what changed);
    - what you tested and for how long, and any feedback received (a fact sheet is in [stable-pr-testing-draft.md](stable-pr-testing-draft.md));
