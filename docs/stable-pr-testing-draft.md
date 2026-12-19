@@ -4,13 +4,27 @@
 
 ## Short version (a starting point for the PR description)
 
-> This is the same commit (`39f16f3`, v1.2.3.0) that has been in testing since 2026-12-18. Nothing has changed.
+> This is the same commit (`39f16f3`, v1.2.3.0) that was merged into testing on 2026-12-18. Nothing has changed in it since I built it on 2026-11-12 and submitted it that same day (#9582), so it has been in use for about five weeks (2026-11-12 to 2026-12-18) while it waited for review. Before 2026-12-18 it was installed from my own plugin repo rather than the official testing channel.
 >
 > I started building and testing this plugin in game on 2026-11-11, first as a dev plugin and then as releases from my own plugin repo. Since v1.2.3 was released (2026-11-12) it has been used almost daily for about five weeks by me and **[fill in: N]** friends who use Party Finder regularly. **[fill in: any problems reported, or "none were reported"]**.
 >
 > I tested each behaviour in game against a written checklist, including multi-page searches, paging back and forth, refresh, category changes, disabling and re-enabling the plugin, and running alongside NoSoliciting and Better Party Finder.
 >
 > AI usage disclosure: Copilot level (same as my original submission, #9582). I made the icon by hand in Photopea.
+
+## Timeline
+
+The code in the move PR is byte-for-byte the code that was submitted, so the whole time since submission counts as testing time on this exact build.
+
+| Date | What happened |
+| --- | --- |
+| 2026-11-11 | Development starts. First in-game sessions as a dev plugin; v1.0.0 to v1.1.4 released to my own plugin repo as features and fixes land. |
+| 2026-11-12 | Multi-page testing (#92) passes and v1.2.2 is released. Final review against the official repo's rules (#121). **v1.2.3 is built (commit `39f16f3`, 16:37 PST) and submitted to the official repo as #9582.** |
+| 2026-11-12 to 2026-12-18 | **About five weeks on the unchanged v1.2.3 build**, while the submission waited for review. Used almost daily by me and **[fill in: N]** friends, installed from my own plugin repo. No code changes. |
+| 2026-12-18 | #9582 approved and merged into `testing/live/`. |
+| **[fill in: date of the move PR]** | This move PR, with the same commit. |
+
+Checked on 2026-12-18 with `git log 39f16f3..main`: nothing under `RemoveDuplicatePF/` or `RemoveDuplicatePF.Core/` has changed since the commit that was submitted. Later commits only touch documentation, the README, `repo.json` (the personal repo's listing) and one test file. Re-run that check before you open the move PR, if more commits have landed.
 
 ## What has been tested
 
