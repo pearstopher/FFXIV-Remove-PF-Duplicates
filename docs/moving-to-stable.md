@@ -24,37 +24,25 @@ I checked the official README, the Dalamud publishing docs and the AI policy, an
 - **Other developers waited.** ToucanTally had been in testing for about two weeks and listed what testers had verified. Gratis waited two weeks "to ensure stability". Neither is a rule, but a short PR description saying what testing was done is the norm.
 - **A version bump is optional.** ToucanTally moved the same commit with no bump. Gratis bumped the version "to differentiate". Our own notes (DEVELOPMENT.md section 10) say no bump is needed, and these two examples agree. Not bumping means no new commit, so the build is identical to what was tested.
 
-## The AI disclosure: not the author's job (researched 2026-12-18)
+## The AI disclosure: add it to the manifest (corrected 2026-12-18)
 
-**Recommendation: don't add the block.** Repeat the disclosure in the move PR's description, in your own words, and leave the manifest alone. What I found in the official repo:
+**Recommendation: add the block in the move PR.** The official README, under "Policies and guidelines", says: "Please make sure to **indicate the level of AI usage in your manifest.toml**, as indicated in our policy." The AI policy page says the same. The submission PR #9582 disclosed "Copilot" in its description, but the merged manifest has **no** `ai_disclosure` block.
 
-- **A maintainer adds the block.** On 2026-12-05 goaaats committed "Backfill AI declarations into all plugins that have one" (`1fba628c`, 70 manifests). Each block carries a comment such as `# Parsed from PR disclosures (#9453). Highest declared level "copilot" in #9453.` The level comes from the disclosure in the PR description. That's the same kind of disclosure #9582 has, including "Copilot".
-- **Authors didn't write it.** HitSpark's submission (#9453) contained only `manifest.toml` and `icon.png`. Its disclosure ("Ai: Level Copilot") was in the PR description, and the block was added later by the backfill. LootView's latest PR (#9714, 2026-12-17) also disclosed only in the description, and its manifest keeps the maintainer's block as it was. The authors' later commits left it untouched.
-- **Some authors do write it.** RepairMe's author added the block with a `context` line in their own PR (#9614, merged 2026-12-10). So it's accepted either way, not required.
-- **Nothing enforces it.** The packager accepts the block as optional (`ai_disclosure: Optional[AiDisclosure]`), and none of the workflows check for it.
-- **What I couldn't confirm:** whether the team will run the backfill again for plugins merged after 2026-12-05. #9582 is the only new plugin merged since, so there's no other example. If you want certainty, ask once in the Discord, or in the move PR: "my #9582 disclosure is in the PR description; should it also be in the manifest?"
+An earlier version of this guide said to leave it out, because a maintainer backfilled the block into other plugins. That was a wrong reading. A backfill on 2026-12-05 (goaaats, `1fba628c`, 70 manifests, each with a comment like `# Parsed from PR disclosures (#9453)…`) looks like a one-time catch-up for plugins that predate the rule. It doesn't show the team will add the block for new submissions. #9582 is the only new plugin merged since, and it didn't get one. RepairMe's author, who submitted after the backfill, wrote the block themselves (#9614). The packager treats the block as optional and no workflow checks for it, so leaving it out wouldn't fail the build, but it's against the README.
 
-The older notes below are kept for the "add it yourself" option.
+Add this to `stable/RemoveDuplicatePF/manifest.toml`:
 
-## If you decide to add the block anyway
+```toml
+[plugin.ai_disclosure]
+assets = false
+code = "copilot"
+context = "<one or two sentences in your own words>"
+```
 
-The policy at [dalamud.dev/plugin-publishing/ai-policy](https://dalamud.dev/plugin-publishing/ai-policy) says the disclosure belongs in `manifest.toml` as an `[plugin.ai_disclosure]` block. The submission PR #9582 disclosed "Copilot" in its description, but the merged manifest has **no** `ai_disclosure` block. Other manifests, such as `stable/Gubal`, have a comment saying the block was "Parsed from PR disclosures", so the team's tooling may add it itself, but it didn't happen for ours.
-
-Options for the move PR (owner's call):
-
-1. **Add the block to the manifest** so the stable listing carries it. This is the safest option:
-
-   ```toml
-   [plugin.ai_disclosure]
-   assets = false
-   code = "copilot"
-   context = "<one or two sentences in your own words>"
-   ```
-
-   Allowed `code` values: `none`, `hint`, `assist`, `pair`, `copilot`, `auto`. `context` is optional free text shown to users. `assets` is `false` because you made the icon by hand in Photopea.
-2. **Leave the manifest alone** and repeat the disclosure in the PR description, in case the team adds the block.
-
-Either way, the policy says disclosures and PR descriptions must be human-written, so the text should be yours, not mine. If you want certainty, ask in the Discord first.
+- Allowed `code` values: `none`, `hint`, `assist`, `pair`, `copilot`, `auto`. Use the level that's true; your submission said `copilot`.
+- `assets` is `false` because you made the icon by hand in Photopea.
+- `context` is optional free text shown to users.
+- The policy says disclosures and PR descriptions must be human-written, so the text should be yours, not mine. Repeat the disclosure in the PR description too.
 
 ## Steps
 
@@ -65,7 +53,7 @@ Either way, the policy says disclosures and PR descriptions must be human-writte
 5. **Edit `stable/RemoveDuplicatePF/manifest.toml`.**
    - Keep `commit = "39f16f3d2fd15aa1e57a80d36f07758606aa33ed"` for a pure move, or point it to a newer release commit if you ship a fix at the same time (see "If you want a new version" below).
    - Update `changelog` so a stable-channel user sees a sensible first message. The current text, "First official release...", already reads fine. ToucanTally replaced it with a short description of the plugin because stable users never saw the testing changelogs.
-   - Leave the `ai_disclosure` block out (recommended, see above), unless you decided otherwise.
+   - Add the `[plugin.ai_disclosure]` block (see above).
 6. **Open the PR** to `goatcorp/DalamudPluginsD17`. Suggested title: `[Testing → Stable] Remove PF Duplicates 1.2.3`. In the description, written by you, say:
    - it's the same commit that's been in testing since 2026-12-18 (or what changed);
    - what you tested and for how long, and any feedback received (a fact sheet is in [stable-pr-testing-draft.md](stable-pr-testing-draft.md));
@@ -85,6 +73,6 @@ The move PR can also change `commit`. Do that only if you have a real fix. It ne
 ## Risks and things I couldn't confirm
 
 - **How long in testing is enough.** There's no written rule, so a reviewer might ask for more time or more feedback. A short wait costs nothing.
-- **Whether the team will add `ai_disclosure` themselves.** Unknown. Adding it yourself avoids the question.
+- **Whether a reviewer will want anything different in the disclosure.** The README says it belongs in the manifest, so adding it should be fine. If you're unsure of the wording, ask in the Discord.
 - **How the testing and stable channels behave for someone already on testing.** I read the manifests and PRs, not the installer's code for this case, so the step 9 check in game is the real answer.
 - **Install counts.** I can't see who installed the testing build, so I can't tell you how many people tested it.
