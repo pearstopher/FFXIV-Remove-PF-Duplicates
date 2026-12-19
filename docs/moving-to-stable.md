@@ -24,7 +24,19 @@ I checked the official README, the Dalamud publishing docs and the AI policy, an
 - **Other developers waited.** ToucanTally had been in testing for about two weeks and listed what testers had verified. Gratis waited two weeks "to ensure stability". Neither is a rule, but a short PR description saying what testing was done is the norm.
 - **A version bump is optional.** ToucanTally moved the same commit with no bump. Gratis bumped the version "to differentiate". Our own notes (DEVELOPMENT.md section 10) say no bump is needed, and these two examples agree. Not bumping means no new commit, so the build is identical to what was tested.
 
-## One thing to decide first: the AI disclosure
+## The AI disclosure: not the author's job (researched 2026-12-18)
+
+**Recommendation: don't add the block.** Repeat the disclosure in the move PR's description, in your own words, and leave the manifest alone. What I found in the official repo:
+
+- **A maintainer adds the block.** On 2026-12-05 goaaats committed "Backfill AI declarations into all plugins that have one" (`1fba628c`, 70 manifests). Each block carries a comment such as `# Parsed from PR disclosures (#9453). Highest declared level "copilot" in #9453.` The level comes from the disclosure in the PR description. That's the same kind of disclosure #9582 has, including "Copilot".
+- **Authors didn't write it.** HitSpark's submission (#9453) contained only `manifest.toml` and `icon.png`. Its disclosure ("Ai: Level Copilot") was in the PR description, and the block was added later by the backfill. LootView's latest PR (#9714, 2026-12-17) also disclosed only in the description, and its manifest keeps the maintainer's block as it was. The authors' later commits left it untouched.
+- **Some authors do write it.** RepairMe's author added the block with a `context` line in their own PR (#9614, merged 2026-12-10). So it's accepted either way, not required.
+- **Nothing enforces it.** The packager accepts the block as optional (`ai_disclosure: Optional[AiDisclosure]`), and none of the workflows check for it.
+- **What I couldn't confirm:** whether the team will run the backfill again for plugins merged after 2026-12-05. #9582 is the only new plugin merged since, so there's no other example. If you want certainty, ask once in the Discord, or in the move PR: "my #9582 disclosure is in the PR description; should it also be in the manifest?"
+
+The older notes below are kept for the "add it yourself" option.
+
+## If you decide to add the block anyway
 
 The policy at [dalamud.dev/plugin-publishing/ai-policy](https://dalamud.dev/plugin-publishing/ai-policy) says the disclosure belongs in `manifest.toml` as an `[plugin.ai_disclosure]` block. The submission PR #9582 disclosed "Copilot" in its description, but the merged manifest has **no** `ai_disclosure` block. Other manifests, such as `stable/Gubal`, have a comment saying the block was "Parsed from PR disclosures", so the team's tooling may add it itself, but it didn't happen for ours.
 
@@ -53,10 +65,10 @@ Either way, the policy says disclosures and PR descriptions must be human-writte
 5. **Edit `stable/RemoveDuplicatePF/manifest.toml`.**
    - Keep `commit = "39f16f3d2fd15aa1e57a80d36f07758606aa33ed"` for a pure move, or point it to a newer release commit if you ship a fix at the same time (see "If you want a new version" below).
    - Update `changelog` so a stable-channel user sees a sensible first message. The current text, "First official release...", already reads fine. ToucanTally replaced it with a short description of the plugin because stable users never saw the testing changelogs.
-   - Add the `ai_disclosure` block if you chose option 1 above.
+   - Leave the `ai_disclosure` block out (recommended, see above), unless you decided otherwise.
 6. **Open the PR** to `goatcorp/DalamudPluginsD17`. Suggested title: `[Testing → Stable] Remove PF Duplicates 1.2.3`. In the description, written by you, say:
    - it's the same commit that's been in testing since 2026-12-18 (or what changed);
-   - what you tested and for how long, and any feedback received;
+   - what you tested and for how long, and any feedback received (a fact sheet is in [stable-pr-testing-draft.md](stable-pr-testing-draft.md));
    - the AI disclosure (Copilot, icon made by hand).
 7. **Let the bot build.** It posts a build result with the stable channel label. If the build fails for a reason that isn't a real problem, comment `bleatbot, rebuild`.
 8. **Wait for review.** One approval from the team is enough. Reply to any questions in your own words.
